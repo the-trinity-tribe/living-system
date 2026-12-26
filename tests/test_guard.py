@@ -135,6 +135,10 @@ class TestWorkspaceWiring(GuardCase):
             self.assertIn("tools/guard.py", group["hooks"][0]["command"])
         self.assertFalse([m for lvl, m in L.doctor(self.ws) if "guard" in m])
 
+    def test_claude_codes_own_memory_is_off_in_a_workspace(self):
+        claude = json.loads((self.ws / ".claude/settings.json").read_text(encoding="utf-8"))
+        self.assertIs(claude["autoMemoryEnabled"], False)
+
     @unittest.skipIf(os.name == "nt", "the hook command is a POSIX shell command")
     def test_the_real_hook_command_blocks(self):
         cmd = json.loads((self.ws / ".claude/settings.json").read_text(encoding="utf-8"))["hooks"]["PreToolUse"][0]["hooks"][0]["command"]

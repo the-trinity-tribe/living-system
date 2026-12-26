@@ -45,6 +45,14 @@ Plain steps:
 
 You choose: right away when the agent shows a proposal (`ask-now`), or later in a short pass (`batch`, the default). Both end in the same review command, and only your stated outcome for a named proposal counts. Your workspace also reminds you, once a day at most, when a review is due. See [the review loop](review-rhythm.md). Who else may approve is written as an approved decision starting with `Approvers:`.
 
+### Decisions you make in passing
+
+You often decide something while working on something else: "Write to the team about Monday. From now on I keep Fridays free of meetings." The agent does the task, then saves the second part as a proposal and tells you in one line. It is not a rule until you approve it.
+
+It should leave out one-off requests, maybes, other people's opinions, health and private life, and anything you ask it not to record. Say "don't record that" at any time, or reject the proposal later.
+
+This is an instruction to the agent, not something a tool enforces. **It can miss a decision.** For anything important, say "write that down as a proposal". The rule is in the workspace `AGENTS.md`, section 6f.
+
 ### Seeing the whole history
 
 `python3 tools/review.py history` lists every decision, oldest first: which ones are in force, and for each older one whether it was amended, replaced or retired, by which decision and when. It changes nothing.

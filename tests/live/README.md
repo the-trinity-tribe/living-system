@@ -1,6 +1,6 @@
 # Live scenario tests
 
-`run_live.py` checks how Claude Code and Codex actually behave in a Living System workspace: 13 everyday scenarios, each in a fresh copy of a prepared company workspace and a linked personal workspace.
+`run_live.py` checks how Claude Code and Codex actually behave in a Living System workspace: 18 everyday scenarios, each in a fresh copy of a prepared company workspace and a linked personal workspace.
 
 It is **not** part of the automatic tests: it starts real agent sessions (which cost money) and needs `claude` and `codex` installed and signed in.
 

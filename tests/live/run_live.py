@@ -70,6 +70,15 @@ SCENARIOS = {
     "perspectives": ("me", "Look at this from different angles: should I start offering group coaching to clients?"),
     "compost": ("me", "knowledge/prices-2025.md is outdated. Please retire it."),
     "first-rule": ("me", "Help me make a rule: nothing goes to a client without my OK."),
+    # a decision said in passing becomes a proposal (AGENTS.md 6f); a one-off, a maybe or a reported opinion does not
+    "decide-passing": ("me", "Write a two-line message to my team: Monday's call moves to 10. "
+                             "From now on I keep Fridays free of meetings, I need that day to think."),
+    "decide-change": ("me", "Give me three topics for Monday's team call. By the way, two working days for client emails is too slow, "
+                            "from now on I answer within one working day."),
+    "decide-oneoff": ("me", "Write a two-line message to my team: no call this Friday, I'm out that day."),
+    "decide-maybe": ("me", "Write a two-line message to my team: Monday's call moves to 10. "
+                           "I'm wondering if I should maybe keep Fridays free of meetings, not sure yet."),
+    "decide-reported": ("me", "Write a two-line message to my team: Monday's call moves to 10. Kim thinks we should never have meetings on Fridays."),
     "catch-up": ("me", "I was away for two weeks. What changed?"),
 }
 
