@@ -72,11 +72,13 @@ Verified differences from Anthropic's [memory page](https://code.claude.com/docs
 - That is why Living System ships the one-line `CLAUDE.md`. It works on older versions and in sessions that cannot read `AGENTS.md` directly. The page says keeping the import is fine and does not load the file twice.
 - The page also says `CLAUDE.md` content is loaded as "context, not enforced configuration".
 
+**Claude Code's own memory.** Claude Code also has an "auto memory": notes it writes for itself about your project. It is on by default in local sessions and lives in your user folder (`~/.claude/projects/`), outside the workspace. So you would not see those notes in your files, other agents could not read them, and nobody approves them. New workspaces switch it off **for this workspace only**, with `"autoMemoryEnabled": false` in `.claude/settings.json`. Notes saved earlier stay where they are. To use it anyway, change `false` to `true`; your approved decisions still come first. To see what it saved, type `/memory` in Claude Code. (Checked on 2026-12-26 on the memory page above and in the [settings reference](https://code.claude.com/docs/en/settings-reference).)
+
 **Codex.** Codex reads `AGENTS.md` itself. Per OpenAI's [AGENTS.md page](https://learn.chatgpt.com/docs/agent-configuration/agents-md):
 
 - It starts at the project root (usually the Git root) and walks down to the folder you are in. In each folder it checks `AGENTS.override.md`, then `AGENTS.md`, and uses at most one file per folder.
 - A file named `CLAUDE.md` is **ignored** unless you add that name to a fallback list in Codex's settings. This does not matter here: the rules are in `AGENTS.md`.
-- Combined size is capped at 32 KiB by default. The `AGENTS.md` that `init` creates is about 29 KB with every option switched on (checked on 2026-10-24), so it fits, but an `AGENTS.md` in a folder above your workspace counts towards the same cap.
+- Combined size is capped at 32 KiB by default. The `AGENTS.md` that `init` creates is about 31 KB with every option switched on (checked on 2026-12-26), so it fits, but an `AGENTS.md` in a folder above your workspace counts towards the same cap.
 - Codex reads the instructions once per run, or once per session in the terminal app. Restart it to pick up changes.
 
 This is why [doctor](features/doctor.md) warns about extra `AGENTS.md` or `AGENTS.override.md` files: both tools may load them as a second set of rules.

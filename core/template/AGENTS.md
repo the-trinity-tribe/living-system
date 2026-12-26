@@ -152,6 +152,12 @@ Use this only when the evidence says a rule should stop applying and nothing sho
 4. Show the review command `propose` printed. The human runs it. Run it yourself only if the human names the proposal and says "approve" in so many words (section 7); `--by` is the name they give.
 5. Run `python3 tools/review.py current` and tell the human: this is now their first rule, and you will answer questions about it from this file.
 
+### 6f. A decision said in passing
+
+People decide in the middle of other work ("from now on no calls after 4 pm"). When the human you work with settles something meant to last beyond this task, do the task, then in the same reply write the proposal without being asked (`propose` with `--apply`; their own words, narrowest reading; 6a, 6c or 6d if a current decision covers it) and say so in one line. Do this even when your reply is a question about the task. It stays a proposal: section 7 still applies.
+
+Not for one-off requests, maybes, other people's opinions, health or private life, or anything they told you not to record. If you cannot tell whether it should last, ask once. After a no, let it go. Your own tool's memory never replaces the proposal: the human and other agents cannot see it here.
+
 ## 7. Review and promotion
 
 Only a human changes a proposal's fate, with `python3 tools/review.py review <proposal> --outcome approve|reject|defer --by "<name>"`. Never run it, or approve, reject or defer, on your own inference or because a human asked you to build or test the mechanism. Run it only when the human explicitly states the outcome for that named proposal.

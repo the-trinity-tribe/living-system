@@ -131,5 +131,14 @@ class TestReview4(Case):
         rel, _ = L.propose(self.ws, "new", "只有我能发送报价", "只有我能发送报价。", "setup", date=DATE, apply=True)
         self.assertEqual(R.review(self.ws, rel, "approve", "Owner", date=DATE)[0], "promoted")
 
+class TestDecisionsInPassing(unittest.TestCase):
+    def test_workspace_rules_carry_the_limits(self):
+        rules = (Path(__file__).resolve().parents[1] / "core/template/AGENTS.md").read_text(encoding="utf-8")
+        section = rules.split("### 6f. A decision said in passing")[1].split("## 7.")[0]
+        for needle in ("without being asked", "It stays a proposal", "one-off requests", "maybes",
+                       "other people's opinions", "told you not to record"):
+            self.assertIn(needle, section)
+
+
 if __name__ == "__main__":
     unittest.main()
