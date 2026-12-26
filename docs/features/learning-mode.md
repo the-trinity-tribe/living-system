@@ -62,6 +62,6 @@ Without `--out` it is printed on screen.
 
 ## What can go wrong, and how do you undo it?
 
-- **Coaching is instruction-only.** An agent may forget to offer it. Say "coach me on this" to ask directly.
+- **Coaching is instruction-only.** An agent may forget to offer it, and some models forget more often than others. The surest way is to say "Let me try first. Then check what I wrote."
 - **The handbook gets out of date** when a rule changes. Make it again; it says on top when it was made.
 - **Too many questions?** Switch coach mode off: "switch coach mode off".

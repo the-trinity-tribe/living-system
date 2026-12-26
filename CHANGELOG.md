@@ -5,6 +5,7 @@ All notable changes. Dates are when a version was prepared. Versions before 1.0 
 ## Unreleased
 
 - **Decisions said in passing:** when you settle something lasting in the middle of other work ("from now on I keep Fridays free of meetings"), the agent does the task and saves the decision as a proposal, in your words, without being asked. Not for one-off requests, maybes, other people's opinions or private matters. It stays a proposal until you approve it. This is an instruction to the agent, so it can miss one. Workspace rules section 6f; five new live scenarios.
+- **Coach mode offers the first try more reliably:** the rules now tell the agent at the very start to read `me/goals.md` in coach mode. In a small test (one task, skill listed in the goals) Claude Sonnet 5.5 offered in 0 of 3 sessions before and 4 of 4 after. It stayed quiet for an urgent request and for a task not on the list. Codex was not tested.
 - **Claude Code's own memory is off in a workspace:** it kept notes outside your files, where you and other agents could not see them. One line in `.claude/settings.json` turns it back on. `upgrade` brings this to older workspaces if you never edited that file. See [AI tools](docs/ai-tools.md).
 
 ## 0.4.0 (2026-11-21)
